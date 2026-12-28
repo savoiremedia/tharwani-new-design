@@ -111,7 +111,7 @@ function EnquiryForm({ onDone }: { onDone: () => void }) {
           Your message is ready to send
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-black/60">
-          We&apos;ve opened your mail app with the details filled in — hit send
+          We&apos;ve opened your mail app with the details filled in - hit send
           and our team will reply within one business day. Prefer to talk? Call
           us at{" "}
           <Link
@@ -384,7 +384,7 @@ export default function FloatingCTA() {
             className="fade-in absolute inset-0 bg-black/60 backdrop-blur-[2px]"
           />
 
-          {/* Panel — bottom sheet on mobile, centred card on sm+ */}
+          {/* Panel - bottom sheet on mobile, centred card on sm+ */}
           <div
             ref={panelRef}
             className="modal-in relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl shadow-black/25 sm:max-h-[86dvh] sm:rounded-3xl"

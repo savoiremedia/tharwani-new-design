@@ -4,12 +4,12 @@ const CARDS = [
   {
     icon: Search,
     title: "Smart shortlisting",
-    text: "Tell us your budget and timeline — we surface only the options that actually fit.",
+    text: "Tell us your budget and timeline - we surface only the options that actually fit.",
   },
   {
     icon: ShieldCheck,
     title: "100% Transparent",
-    text: "Clear pricing, honest paperwork and no hidden charges — ever.",
+    text: "Clear pricing, honest paperwork and no hidden charges - ever.",
   },
   {
     icon: PersonWalkingCane,
@@ -19,7 +19,7 @@ const CARDS = [
   {
     icon: Phone,
     title: "Talk to us now",
-    text: "+91 97666 37979 — Mon – Sat, 9:30 AM – 6:30 PM",
+    text: "+91 97666 37979 - Mon – Sat, 9:30 AM – 6:30 PM",
   },
 ];
 
@@ -33,8 +33,8 @@ export function ValueSection() {
             Discover the value behind a simple conversation
           </h2>
           <p className="mt-7 max-w-md text-sm leading-relaxed text-black/55">
-            We handle the heavy lifting — understanding your requirement,
-            shortlisting the right options and arranging site visits — so you
+            We handle the heavy lifting - understanding your requirement,
+            shortlisting the right options and arranging site visits - so you
             can decide with zero pressure and full clarity.
           </p>
           <a
@@ -46,7 +46,7 @@ export function ValueSection() {
           </a>
         </div>
 
-        {/* Bento grid — uniform soft cards */}
+        {/* Bento grid - uniform soft cards */}
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {CARDS.map(({ icon: Icon, title, text }) => (
             <div

@@ -26,7 +26,7 @@ export default function DetailHero({ project }: { project: Project }) {
 
   return (
     <section className="relative isolate flex min-h-[640px] flex-col overflow-hidden bg-neutral-950 text-white lg:min-h-[86svh]">
-      {/* Background — image stays visible, gradients only frame it */}
+      {/* Background - image stays visible, gradients only frame it */}
       <div className="absolute inset-0 -z-10">
         <Image
           src={project.image}
@@ -69,7 +69,7 @@ export default function DetailHero({ project }: { project: Project }) {
         </nav>
       </div>
 
-      {/* Middle: breathing room — the building is the hero */}
+      {/* Middle: breathing room - the building is the hero */}
       <div className="flex-1" aria-hidden="true" />
 
       {/* Bottom: title left, actions right */}
@@ -114,7 +114,7 @@ export default function DetailHero({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* Meta strip — solid, evenly divided, reads at any background */}
+      {/* Meta strip - solid, evenly divided, reads at any background */}
       <Reveal delay={250}>
         <div className="border-t border-white/15 bg-black/45 backdrop-blur-md">
           <dl className="site-container grid grid-cols-2 lg:grid-cols-4">

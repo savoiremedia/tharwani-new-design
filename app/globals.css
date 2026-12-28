@@ -15,7 +15,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-fraunces);
 }
 
 /* Site-wide container: the whole site is capped at 2400px */
@@ -84,7 +83,8 @@ html {
     animation: none;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-reverse {
     animation: none;
   }
 }
@@ -111,7 +111,7 @@ html {
   }
 }
 
-/* Floating CTA popup — backdrop fade + panel rise */
+/* Floating CTA popup - backdrop fade + panel rise */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -140,7 +140,7 @@ html {
   animation: modalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Home page — infinite tagline marquee (two copies, translate -50%) */
+/* Home page - infinite tagline marquee (two copies, translate -50%) */
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -152,4 +152,18 @@ html {
 
 .marquee-track {
   animation: marquee 48s linear infinite;
+}
+
+/* Counter-scrolling twin row (starts shifted left, travels right) */
+@keyframes marqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-reverse {
+  animation: marqueeReverse 64s linear infinite;
 }

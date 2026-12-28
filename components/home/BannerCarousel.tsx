@@ -24,49 +24,49 @@ const SITE = "https://www.tharwaniinfrastructures.com";
 const SLIDES: Slide[] = [
   {
     src: `${SITE}/banner/vedant-empire-new-banner.jpg`,
-    alt: "Vedant Empire — the perfect prelude to luxury residences, 38 storey towers at Khadakpada Kalyan",
+    alt: "Vedant Empire - the perfect prelude to luxury residences, 38 storey towers at Khadakpada Kalyan",
     width: 1920,
     height: 800,
   },
   {
     src: `${SITE}/banner/vedant-connect-new-banner.jpg`,
-    alt: "Vedant Connect — Kalyan's first integrated business park with Emirates influence architecture, offices from 355 to 1551 sqft",
+    alt: "Vedant Connect - Kalyan's first integrated business park with Emirates influence architecture, offices from 355 to 1551 sqft",
     width: 3840,
     height: 1600,
   },
   {
     src: `${SITE}/img/np-july.webp`,
-    alt: "Vedant Palacia — the Roman grandeur living, 2 & 3 BHK 36 storey towers at Khadakpada Kalyan, sample flat ready",
+    alt: "Vedant Palacia - the Roman grandeur living, 2 & 3 BHK 36 storey towers at Khadakpada Kalyan, sample flat ready",
     width: 1920,
     height: 799,
   },
   {
     src: `${SITE}/banner/new-banner-big.jpg`,
-    alt: "Vedant Millenia Titwala — semi-furnished home offer, 25 storey towers with 1, 2 & 3 BHK homes",
+    alt: "Vedant Millenia Titwala - semi-furnished home offer, 25 storey towers with 1, 2 & 3 BHK homes",
     width: 1920,
     height: 800,
   },
   {
     src: `${SITE}/banner/nakshatra-big.jpg`,
-    alt: "Vedant Nakshatra Badlapur — semi-furnished home offer, 17 storey towers with 1 & 2 BHK homes",
+    alt: "Vedant Nakshatra Badlapur - semi-furnished home offer, 17 storey towers with 1 & 2 BHK homes",
     width: 1920,
     height: 800,
   },
   {
     src: "/banner/bluemoon-new-banner.jpg",
-    alt: "Vedant Millenia Blue Moon — newly launched Phase IV tower, 16 storey 1BHK homes at Titwala East",
+    alt: "Vedant Millenia Blue Moon - newly launched Phase IV tower, 16 storey 1BHK homes at Titwala East",
     width: 2560,
     height: 1067,
   },
   {
     src: `${SITE}/img/m1.jpeg`,
-    alt: "Vedant Mayfair Hill Road Kalyan — inspired by eminence, crafted beyond luxury, 39 storey 4 & 5 BHK deck residences",
+    alt: "Vedant Mayfair Hill Road Kalyan - inspired by eminence, crafted beyond luxury, 39 storey 4 & 5 BHK deck residences",
     width: 3840,
     height: 1600,
   },
   {
     src: `${SITE}/img/m2.jpeg`,
-    alt: "Vedant Mayfair design philosophy — concept sketches of podium shaping, tower articulation and crown identity",
+    alt: "Vedant Mayfair design philosophy - concept sketches of podium shaping, tower articulation and crown identity",
     width: 3840,
     height: 1600,
   },
@@ -231,7 +231,7 @@ export default function BannerCarousel() {
   // Clean up safety timer on unmount
   useEffect(() => () => clearSafetyTimeout(), [clearSafetyTimeout]);
 
-  // Autoplay interval — pauses on hover/focus/hidden tab & skipped for reduced motion
+  // Autoplay interval - pauses on hover/focus/hidden tab & skipped for reduced motion
   useEffect(() => {
     if (reducedMotion || isPaused) return;
     const timer = setInterval(() => step(1, false), INTERVAL_MS);
@@ -277,7 +277,7 @@ export default function BannerCarousel() {
       onBlur={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="group relative mt-16 aspect-4/3 w-full overflow-hidden bg-neutral-950 outline-none sm:aspect-2/1 lg:mt-20 lg:aspect-auto lg:h-[calc(100svh-5rem)] lg:min-h-[520px] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+      className="group relative mt-14 aspect-4/3 w-full overflow-hidden bg-neutral-950 outline-none sm:aspect-2/1 lg:aspect-auto lg:h-[calc(100svh-5rem)] lg:min-h-[520px] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
     >
       {/* Seamless infinite slide track */}
       <div

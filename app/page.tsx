@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <div className="bg-white text-black">
       <h1 className="sr-only">
-        Tharwani Infrastructures — Builders &amp; Developers in Kalyan, Badlapur
+        Tharwani Infrastructures - Builders &amp; Developers in Kalyan, Badlapur
         &amp; Titwala
       </h1>
       <BannerCarousel />

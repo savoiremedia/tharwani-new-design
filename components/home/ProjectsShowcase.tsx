@@ -78,7 +78,7 @@ const PROJECTS: HomeProject[] = [
     location: "Church Road, Badlapur West",
     tagline: "Badlapur's Abode of Royalty & Opulence",
     features: [
-      "Massive 17-storey towers — Julius & Kasper",
+      "Massive 17-storey towers - Julius & Kasper",
       "1 & 2 BHK homes, just 1 km from Badlapur Station",
       "Don Bosco School within the compound",
       "Air-conditioned club house & 40+ ready-to-use amenities",
@@ -136,7 +136,7 @@ export default function ProjectsShowcase() {
         </div>
       </Reveal>
 
-      {/* Staggered two-column spread — every other card drops down a row */}
+      {/* Staggered two-column spread - every other card drops down a row */}
       <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:gap-x-12 lg:gap-y-16">
         {PROJECTS.map((project, index) => (
           <Reveal

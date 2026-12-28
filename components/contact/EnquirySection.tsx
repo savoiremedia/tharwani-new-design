@@ -22,7 +22,7 @@ export function EnquirySection() {
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
-              No spam, no pressure — one real conversation.
+              No spam, no pressure - one real conversation.
             </li>
             <li className="flex items-start gap-3">
               <MapPin

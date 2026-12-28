@@ -15,7 +15,7 @@ export function ContactHero() {
 
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-black/55 sm:text-base">
           Whether you&apos;re looking for a new home, a commercial space or a
-          partnership — tell us a little and our team will take it from there.
+          partnership - tell us a little and our team will take it from there.
         </p>
       </div>
     </section>

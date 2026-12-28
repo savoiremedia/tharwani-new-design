@@ -60,7 +60,7 @@ export default function WelcomeSection() {
               <div className="absolute right-4 -bottom-6 w-28 overflow-hidden rounded-2xl border-4 border-white shadow-xl shadow-black/10 sm:right-6 sm:w-40 lg:w-44">
                 <Image
                   src={`${SITE}/image/coverimageee.jpg`}
-                  alt="Roman relief medallion — the inspiration behind Tharwani's architecture"
+                  alt="Roman relief medallion - the inspiration behind Tharwani's architecture"
                   width={440}
                   height={300}
                   className="h-auto w-full object-cover"

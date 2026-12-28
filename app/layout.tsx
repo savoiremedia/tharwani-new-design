@@ -21,9 +21,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Tharwani Infrastructures — Builders & Developers in Kalyan, Badlapur, Titwala",
+  title: "Tharwani Infrastructures - Builders & Developers in Kalyan, Badlapur, Titwala",
   description:
-    "28+ years of trusted real estate development — 15 projects, 8000+ happy families. Explore residential and commercial projects in Kalyan, Badlapur, Titwala and the MMR.",
+    "28+ years of trusted real estate development - 15 projects, 8000+ happy families. Explore residential and commercial projects in Kalyan, Badlapur, Titwala and the MMR.",
 };
 
 // Footer needs the current year; under cacheComponents a raw `new Date()`
@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
-      
+      <link rel="icon" href="/favicon.png" />"
       <body className="min-h-full flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>

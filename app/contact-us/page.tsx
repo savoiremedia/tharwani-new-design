@@ -7,9 +7,9 @@ import { EnquirySection } from "@/components/contact/EnquirySection";
 import { ContactCta } from "@/components/contact/ContactCta";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Tharwani Infrastructures",
+  title: "Contact Us - Tharwani Infrastructures",
   description:
-    "Get in touch with Tharwani Infrastructures, Ulhasnagar. Visit our office, call us or send an enquiry — we respond within one business day.",
+    "Get in touch with Tharwani Infrastructures, Ulhasnagar. Visit our office, call us or send an enquiry - we respond within one business day.",
 };
 
 export default function ContactPage() {

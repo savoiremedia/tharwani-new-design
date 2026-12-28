@@ -6,9 +6,9 @@ import { Play } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
 const VIDEOS = [
-  { id: "TydxO8GRvxk", title: "Rise of Empire — Revealers" },
+  { id: "TydxO8GRvxk", title: "Rise of Empire - Revealers" },
   { id: "aLhfh_KFJ0I", title: "Witness Kalyan's Roman Grace, Glory & Grandeur" },
-  { id: "xeKqSPVBdVk", title: "Rise of Empire — Teasers" },
+  { id: "xeKqSPVBdVk", title: "Rise of Empire - Teasers" },
 ];
 
 const poster = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
