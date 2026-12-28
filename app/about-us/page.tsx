@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/about/PageHero";
-import BentoIntro from "@/components/about/BentoIntro";
+import Hero from "@/components/about/Hero";
 import StorySection from "@/components/about/StorySection";
 import StatsStrip from "@/components/about/StatsStrip";
 import MissionVision from "@/components/about/MissionVision";
@@ -15,8 +14,7 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <>
-      <PageHero />
-      <BentoIntro />
+      <Hero />
       <StorySection />
       <StatsStrip />
       <MissionVision />

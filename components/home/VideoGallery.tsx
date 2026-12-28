@@ -75,8 +75,8 @@ export default function VideoGallery() {
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <span className="absolute inset-0 bg-black/25 transition-colors duration-300 group-hover:bg-black/40" />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                  <span className="absolute inset-0 flex  items-center justify-center">
+                    <span className="inline-flex  h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
                       <Play
                         className="ml-1 h-7 w-7 sm:h-8 sm:w-8"
                         fill="currentColor"
@@ -103,13 +103,13 @@ export default function VideoGallery() {
                       type="button"
                       onClick={() => select(index)}
                       aria-current={isActive}
-                      className={`flex w-64 items-center gap-4 rounded-xl border p-2 pr-4 text-left transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none lg:w-full ${
+                      className={`flex flex-col lg:flex-row w-64 lg:items-center gap-4 rounded-xl border p-2 pr-4 text-left transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none lg:w-full ${
                         isActive
                           ? "border-white/40 bg-white/10"
                           : "border-white/10 hover:border-white/30 hover:bg-white/5"
                       }`}
                     >
-                      <span className="relative block h-16 w-28 shrink-0 overflow-hidden rounded-lg">
+                      <span className="relative block h-16 w-full lg:w-28 shrink-0 overflow-hidden rounded-lg">
                         <Image
                           src={poster(item.id)}
                           alt=""

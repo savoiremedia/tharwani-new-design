@@ -93,7 +93,7 @@ const SUPPORT_STATS: StatItem[] = [
 ];
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-const CYCLE_MS = 500;
+const CYCLE_MS = 2000;
 
 function subscribeReducedMotion(callback: () => void) {
   const mq = window.matchMedia(REDUCED_MOTION_QUERY);

@@ -83,6 +83,27 @@ export const bento = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Hero (full-bleed) + project carousel                                */
+/* ------------------------------------------------------------------ */
+
+export const hero = {
+  bg: {
+    src: liveImage("image/coverimageee.jpg"),
+    alt: "Roman relief detail from a Tharwani Infrastructures residence",
+  },
+  slides: [
+    { src: liveImage("gallery/palacia/img-14.jpg"), alt: "Vedant Palacia tower" },
+    { src: liveImage("image/palacia/img/3.jpg"), alt: "Vedant Palacia grand portico" },
+    { src: liveImage("img/main.jpeg"), alt: "Tharwani Infrastructures skyline of completed projects" },
+    { src: liveImage("gallery/palacia/img-20.jpg"), alt: "Classical relief detail" },
+    { src: liveImage("image/project/13.jpg"), alt: "Tharwani residential tower" },
+    { src: liveImage("image/project/10.jpg"), alt: "Tharwani residential tower" },
+    { src: liveImage("image/coverimageee.jpg"), alt: "Roman relief sculpture" },
+    { src: liveImage("image/palacia/img/1.jpg"), alt: "Vedant Palacia residence" },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
 /* Gallery sections                                                    */
 /* ------------------------------------------------------------------ */
 

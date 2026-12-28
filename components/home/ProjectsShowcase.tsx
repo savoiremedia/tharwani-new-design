@@ -157,7 +157,7 @@ export default function ProjectsShowcase() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-bold tracking-widest text-espresso uppercase shadow-sm">
+                  <span className="absolute top-0 rounded-r-full  bg-brand px-3.5 py-1.5 text-[11px] font-bold tracking-widest text-shadow-espresso uppercase shadow-sm">
                     {project.location}
                   </span>
                 </div>
