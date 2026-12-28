@@ -20,12 +20,15 @@ export default function CompletedProjectsPage() {
         cta={{ label: "View Ongoing Projects", href: "/ongoing-projects" }}
       />
 
-      <section className="site-container">
-        <div className="pt-6 lg:pt-10">
-          {COMPLETED_PROJECTS.map((project, i) => (
-            <ProjectRow key={project.slug} project={project} index={i} />
-          ))}
-        </div>
+      <section aria-label="Completed projects" className="w-full">
+        {COMPLETED_PROJECTS.map((project, i) => (
+          <ProjectRow
+            key={project.slug}
+            project={project}
+            index={i}
+            total={COMPLETED_PROJECTS.length}
+          />
+        ))}
       </section>
 
       <div className="h-14 lg:h-20" />

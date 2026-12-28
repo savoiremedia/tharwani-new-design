@@ -20,12 +20,15 @@ export default function OngoingProjectsPage() {
         cta={{ label: "Enquire Now", href: "/contact-us" }}
       />
 
-      <section className="site-container">
-        <div className="pt-6 lg:pt-10">
-          {ONGOING_PROJECTS.map((project, i) => (
-            <ProjectRow key={project.slug} project={project} index={i} />
-          ))}
-        </div>
+      <section aria-label="Ongoing projects" className="w-full">
+        {ONGOING_PROJECTS.map((project, i) => (
+          <ProjectRow
+            key={project.slug}
+            project={project}
+            index={i}
+            total={ONGOING_PROJECTS.length}
+          />
+        ))}
       </section>
 
       <div className="h-14 lg:h-20" />

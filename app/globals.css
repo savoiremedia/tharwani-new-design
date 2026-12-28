@@ -167,3 +167,70 @@ html {
 .marquee-track-reverse {
   animation: marqueeReverse 64s linear infinite;
 }
+
+/* ---------------------------------------------------------------------------
+   Bento gallery - vertical auto-scrolling columns (<BentoMarquee />)
+   Each .bento-track holds two copies of its column and slides 0 -> -50%,
+   so the loop is seamless. Columns alternate direction and speed inline.
+   --------------------------------------------------------------------------- */
+@keyframes bentoScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.bento-track {
+  display: flex;
+  flex-direction: column;
+  animation-name: bentoScroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.bento-col {
+  overflow: hidden;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Pause whenever JS adds .is-paused (finger held down, lightbox open, or
+   section scrolled out of view). Hover pause is limited to real pointers so
+   sticky touch-hover never freezes the loop on mobile. */
+.bento-grid.is-paused .bento-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-grid:hover .bento-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-track {
+    animation-play-state: paused;
+  }
+}
+
+
+/* Lenis smooth scrolling (https://github.com/darkroomengineering/lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

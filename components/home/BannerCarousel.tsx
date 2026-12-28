@@ -277,7 +277,7 @@ export default function BannerCarousel() {
       onBlur={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="group relative mt-14 aspect-4/3 w-full overflow-hidden bg-neutral-950 outline-none sm:aspect-2/1 lg:aspect-auto lg:h-[calc(100svh-5rem)] lg:min-h-[520px] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+      className="group relative mt-16 aspect-4/3 w-full overflow-hidden bg-neutral-950 outline-none sm:aspect-2/1 lg:mt-20 lg:aspect-auto lg:h-[calc(100svh-5rem)] lg:min-h-[520px] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
     >
       {/* Seamless infinite slide track */}
       <div
@@ -360,7 +360,11 @@ export default function BannerCarousel() {
         />
       </button>
 
-      <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center px-4 sm:bottom-5 lg:bottom-7">
+      {/* Bottom pagination dots — raised clear of the search bar overlapping
+          the banner's bottom edge. */}
+      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-5 px-4 pb-12 sm:pb-16">
+      
+
         <div
           role="tablist"
           aria-label="Banner slide navigation"
@@ -385,8 +389,6 @@ export default function BannerCarousel() {
             );
           })}
         </div>
-
-
       </div>
 
    

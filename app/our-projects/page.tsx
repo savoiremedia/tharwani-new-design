@@ -1,7 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import PageHero from "@/components/projects/PageHero";
-import ProjectRow from "@/components/projects/ProjectRow";
 import ProjectsCta from "@/components/projects/ProjectsCta";
+import FilteredProjectLists, {
+  ProjectSections,
+} from "@/components/projects/FilteredProjectLists";
 import {
   COMPLETED_PROJECTS,
   ONGOING_PROJECTS,
@@ -23,39 +26,22 @@ export default function OurProjectsPage() {
         cta={{ label: "Explore Ongoing Projects", href: "/ongoing-projects" }}
       />
 
-      <section className="site-container">
-        <header className="pt-14 lg:pt-20">
-          <p className="text-xs font-semibold tracking-[0.25em] text-brand uppercase">
-            Ongoing Projects
-          </p>
-          <h2 className="mt-3 max-w-2xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-            Taking shape right now.
-          </h2>
-        </header>
-
-        <div className="mt-8">
-          {ONGOING_PROJECTS.map((project, i) => (
-            <ProjectRow key={project.slug} project={project} index={i} />
-          ))}
-        </div>
-      </section>
-
-      <section className="site-container">
-        <header className="pt-14 lg:pt-20">
-          <p className="text-xs font-semibold tracking-[0.25em] text-brand uppercase">
-            Completed Projects
-          </p>
-          <h2 className="mt-3 max-w-2xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-            Delivered. Lived in. Loved.
-          </h2>
-        </header>
-
-        <div className="mt-8">
-          {COMPLETED_PROJECTS.map((project, i) => (
-            <ProjectRow key={project.slug} project={project} index={i} />
-          ))}
-        </div>
-      </section>
+      {/* Filtering comes from the hero search bar's query string. The
+          fallback renders the identical unfiltered lists so first paint
+          never flashes for direct visitors. */}
+      <Suspense
+        fallback={
+          <ProjectSections
+            ongoing={ONGOING_PROJECTS}
+            completed={COMPLETED_PROJECTS}
+          />
+        }
+      >
+        <FilteredProjectLists
+          ongoing={ONGOING_PROJECTS}
+          completed={COMPLETED_PROJECTS}
+        />
+      </Suspense>
 
       <div className="h-14 lg:h-20" />
 
