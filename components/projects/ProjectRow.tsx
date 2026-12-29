@@ -20,9 +20,11 @@ function statusBadgeClass(status: Project["status"]) {
 export default function ProjectRow({
   project,
   index,
+  total,
 }: {
   project: Project;
   index: number;
+  total: number;
 }) {
   const isOngoing = project.status !== "Completed";
   const [expanded, setExpanded] = useState(false);
