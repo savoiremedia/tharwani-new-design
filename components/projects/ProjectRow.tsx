@@ -20,11 +20,9 @@ function statusBadgeClass(status: Project["status"]) {
 export default function ProjectRow({
   project,
   index,
-  total,
 }: {
   project: Project;
   index: number;
-  total?: number;
 }) {
   const isOngoing = project.status !== "Completed";
   const [expanded, setExpanded] = useState(false);
@@ -84,7 +82,7 @@ export default function ProjectRow({
     <article
       data-expanded={expanded || undefined}
       style={{ zIndex: index + 1 }}
-      className="group sticky top-16 h-[calc(100svh-4rem)] min-h-[540px] w-full overflow-hidden bg-neutral-950 shadow-[0_-24px_60px_-16px_rgba(0,0,0,0.55)] lg:top-20 lg:h-[calc(100svh-5rem)] lg:min-h-[600px]"
+      className="group sticky top-16 mb-12 h-[calc(100svh-4rem)] min-h-[480px] w-full overflow-hidden bg-neutral-950 shadow-[0_-24px_60px_-16px_rgba(0,0,0,0.55)] last:mb-0 sm:mb-16 sm:min-h-[540px] lg:top-20 lg:mb-20 lg:h-[calc(100svh-5rem)] lg:min-h-[600px]"
     >
       {/* Full-bleed background photography */}
       <Image
@@ -93,7 +91,7 @@ export default function ProjectRow({
         fill
         sizes="100vw"
         loading={index < 2 ? "eager" : "lazy"}
-        className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-data-[expanded=true]:scale-[1.05]"
+        className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:scale-[1.05] group-data-[expanded=true]:scale-[1.05]"
       />
 
       {/* Base vignette — keeps resting centered title crisp */}
@@ -105,10 +103,10 @@ export default function ProjectRow({
       {/* Left-side gradient boost when details panel slides in */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-within:opacity-100 group-data-[expanded=true]:opacity-100"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:opacity-100 md:group-focus-within:opacity-100 group-data-[expanded=true]:opacity-100"
       />
 
-      {/* Top bar: status pill & slide index */}
+      {/* Top bar: status pill */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7 lg:px-12 lg:pt-8">
         <span
           className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase backdrop-blur-md sm:text-[11px] ${statusBadgeClass(
@@ -117,12 +115,10 @@ export default function ProjectRow({
         >
           {project.status}
         </span>
-
-     
       </div>
 
-      {/* RESTING CENTERED COMPOSITION (matches reference banner) — fades smoothly on hover/open */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-6 pb-10 text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-4 group-hover:opacity-0 group-focus-within:opacity-0 group-data-[expanded=true]:pointer-events-none group-data-[expanded=true]:opacity-0 sm:pb-14 lg:pb-16">
+      {/* RESTING CENTERED COMPOSITION (matches reference banner) — fades smoothly on hover (desktop) or Details tap (mobile) */}
+      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-6 pb-14 text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-y-4 md:group-hover:opacity-0 md:group-focus-within:opacity-0 group-data-[expanded=true]:pointer-events-none group-data-[expanded=true]:opacity-0 sm:pb-14 lg:pb-16">
         <div
           aria-hidden="true"
           className="mb-4 flex items-center gap-3 opacity-90"
@@ -149,7 +145,7 @@ export default function ProjectRow({
           <button
             type="button"
             onClick={() => setExpanded(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-black/30 px-6 py-3 text-[11px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-md transition-colors duration-200 hover:bg-white/20 md:hidden"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/35 bg-black/30 px-6 py-3 text-[11px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-md transition-colors duration-200 hover:bg-white/20 md:hidden"
           >
             Details
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -157,19 +153,23 @@ export default function ProjectRow({
         </div>
       </div>
 
-      {/* LEFT-SIDE DETAILS PANEL — slides in cleanly on hover / focus / mobile tap */}
+      {/* LEFT-SIDE DETAILS PANEL — hover/focus on desktop (md+), explicit toggle on mobile */}
       <aside
         aria-label={`${project.name} details`}
-        className="absolute inset-y-0 left-0 z-30 flex w-full -translate-x-6 flex-col justify-center overflow-y-auto border-r border-white/10 bg-black/75 px-6 pt-20 pb-10 text-left opacity-0 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-x-0 group-focus-within:opacity-100 group-data-[expanded=true]:pointer-events-auto group-data-[expanded=true]:translate-x-0 group-data-[expanded=true]:opacity-100 sm:w-[78%] sm:px-10 md:w-[58%] lg:w-[46%] lg:px-14 xl:w-[42%] xl:px-16"
+        className="pointer-events-none absolute inset-y-0 left-0 z-30 flex w-full -translate-x-6 flex-col justify-center overflow-y-auto border-r border-white/10 bg-black/80 px-6 pt-20 pb-10 text-left opacity-0 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:w-[58%] md:bg-black/75 md:px-10 md:group-hover:pointer-events-auto md:group-hover:translate-x-0 md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:translate-x-0 md:group-focus-within:opacity-100 group-data-[expanded=true]:pointer-events-auto group-data-[expanded=true]:translate-x-0 group-data-[expanded=true]:opacity-100 sm:w-[78%] sm:px-10 lg:w-[46%] lg:px-14 xl:w-[42%] xl:px-16"
       >
         {/* Mobile close button */}
         <button
           type="button"
-          onClick={() => setExpanded(false)}
+          onClick={(e) => {
+            e.stopPropagation();
+            e.currentTarget.blur();
+            setExpanded(false);
+          }}
           aria-label="Close details"
-          className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-brand md:hidden"
+          className="absolute top-5 right-5 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-sm transition-colors hover:bg-brand active:scale-95 md:hidden"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5" />
         </button>
 
         <p className="text-[11px] font-semibold tracking-[0.28em] text-brand uppercase">

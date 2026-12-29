@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Building2, Check, ChevronDown, Home, MapPin, Search } from "lucide-react";
 import { PROJECTS } from "@/components/projects/data";
 
@@ -125,12 +126,21 @@ export default function HeroSearch() {
           />
         </button>
 
-        {isOpen && (
-          <div
-            className={`absolute bottom-[calc(100%+12px)] z-50 min-w-[240px] max-w-[calc(100vw-2rem)] rounded-2xl border border-black/10 bg-white p-1.5 shadow-2xl modal-in ${
-              isLast ? "right-0" : "left-0"
-            }`}
-          >
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              key={segment.key}
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              style={{
+                transformOrigin: isLast ? "bottom right" : "bottom left",
+              }}
+              className={`absolute bottom-[calc(100%+12px)] z-50 min-w-[240px] max-w-[calc(100vw-2rem)] rounded-2xl border border-black/10 bg-white p-1.5 shadow-2xl ${
+                isLast ? "right-0" : "left-0"
+              }`}
+            >
             {[segment.all, ...segment.options].map((option) => {
               const selected = value === option;
               return (
@@ -152,18 +162,22 @@ export default function HeroSearch() {
                 </button>
               );
             })}
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     );
   };
 
   return (
-    <form
+    <motion.form
       ref={formRef}
       onSubmit={onSubmit}
       role="search"
       aria-label="Find a Tharwani project"
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 26, delay: 0.35 }}
       className="mx-auto w-full max-w-4xl rounded-3xl bg-white p-2 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.28)] ring-1 ring-black/10 sm:flex sm:items-center sm:gap-1 sm:rounded-full"
     >
       {/* Location — its own full-width row on mobile */}
@@ -185,6 +199,6 @@ export default function HeroSearch() {
           Search projects
         </span>
       </button>
-    </form>
+    </motion.form>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
+import { NAV_ITEMS } from "./Navbar";
 
 // Brand icons as inline SVG -lucide-react no longer ships brand logos.
 const ICON_PATHS = {
@@ -33,28 +34,7 @@ function BrandIcon({ name }: { name: keyof typeof ICON_PATHS }) {
 type FooterChild = { label: string; href: string };
 type FooterItem = { label: string; href?: string; children?: FooterChild[] };
 
-const NAV_ITEMS: FooterItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us" },
-  {
-    label: "Our Projects",
-    children: [
-      { label: "All Projects", href: "/our-projects" },
-      { label: "Completed Projects", href: "/completed-projects" },
-      { label: "Ongoing Projects", href: "/ongoing-projects" },
-    ],
-  },
-  {
-    label: "Explore",
-    children: [
-      { label: "Gallery", href: "/gallery" },
-      { label: "Awards", href: "/awards" },
-      { label: "PMR Reports", href: "/pmr-reports" },
-    ],
-  },
-  { label: "Careers", href: "/careers" },
-  { label: "Contact Us", href: "/contact-us" },
-];
+
 
 const SOCIALS: {
   label: string;

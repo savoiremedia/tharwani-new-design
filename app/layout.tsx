@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
 import SmoothScroll from "@/components/SmoothScroll";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -44,11 +45,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <link rel="icon" href="/favicon.png" />
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer year={year} />
-        <FloatingCTA />
-        <SmoothScroll />
+        <MotionProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer year={year} />
+          <FloatingCTA />
+          <SmoothScroll />
+        </MotionProvider>
       </body>
     </html>
   );

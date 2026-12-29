@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "@/components/Reveal";
 
 type Inspiration = {
@@ -245,15 +246,22 @@ export default function InspirationStats() {
           {/* Right column - monumental quote stage & chapter selector */}
           <div className="lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-12">
             <div className="min-h-[10.5rem] sm:min-h-[11.5rem] lg:min-h-[13rem]">
-              <p className="text-[11px] font-medium tracking-[0.24em] text-white/45 uppercase">
-                {activeQuote.discipline}
-              </p>
-              <blockquote
-                key={quoteIndex}
-                className="fade-in mt-5 font-display text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-balance text-white sm:text-5xl lg:text-[3.4rem]"
-              >
-               "{activeQuote.quote}"
-              </blockquote>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={quoteIndex}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                >
+                  <p className="text-[11px] font-medium tracking-[0.24em] text-white/45 uppercase">
+                    {activeQuote.discipline}
+                  </p>
+                  <blockquote className="mt-5 font-display text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-balance text-white sm:text-5xl lg:text-[3.4rem]">
+                    "{activeQuote.quote}"
+                  </blockquote>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
          

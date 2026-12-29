@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 import { Play } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
@@ -16,6 +17,7 @@ const poster = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export default function VideoGallery() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const reduceMotion = useReducedMotion();
   const video = VIDEOS[active];
 
   const select = (index: number) => {
@@ -75,8 +77,21 @@ export default function VideoGallery() {
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <span className="absolute inset-0 bg-black/25 transition-colors duration-300 group-hover:bg-black/40" />
-                  <span className="absolute inset-0 flex  items-center justify-center">
-                    <span className="inline-flex  h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                      {/* Pulsing halo drawing the eye to the play action */}
+                      {!reduceMotion && (
+                        <motion.span
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full border-2 border-white/70"
+                          animate={{ scale: [1, 1.45], opacity: [0.7, 0] }}
+                          transition={{
+                            duration: 1.9,
+                            repeat: Infinity,
+                            ease: "easeOut",
+                          }}
+                        />
+                      )}
                       <Play
                         className="ml-1 h-7 w-7 sm:h-8 sm:w-8"
                         fill="currentColor"
